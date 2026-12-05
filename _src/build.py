@@ -421,7 +421,8 @@ def jsonld(cur):
     graph = [g for g in GRAPH["@graph"] if g["@type"] != "FAQPage"]
     for g in graph:
         if g["@type"] == "Person":
-            g["knowsAbout"] = [k for k in g["knowsAbout"]] + ["고혈압 운동", "당뇨 운동", "고지혈증 운동", "시니어 운동", "낙상 예방 운동"]
+            # 페이지마다 같은 GRAPH를 공유하므로 중복이 쌓이지 않게 한 번만 더함
+            g["knowsAbout"] = list(dict.fromkeys(g["knowsAbout"] + ["고혈압 운동", "당뇨 운동", "고지혈증 운동", "시니어 운동", "낙상 예방 운동"]))
             g["jobTitle"] = "원앤온리PT 부산교대점 대표 · 재활PT 트레이너"
             g["alumniOf"] = [{"@type": "CollegeOrUniversity", "name": "동아대학교"}, {"@type": "CollegeOrUniversity", "name": "부산외국어대학교"}]
             g["hasCredential"] = [{"@type": "EducationalOccupationalCredential", "name": n} for n in ["생활스포츠지도사 2급 (보디빌딩)", "Muscle Activation Technique (MAT)", "Movement Science Specialist (MSS)"]]
