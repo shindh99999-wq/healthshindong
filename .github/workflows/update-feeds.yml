@@ -30,4 +30,6 @@ jobs:
             git add -A index.html 404.html about program center content consult back knee ankle surgery images/blog sitemap.xml
             git commit -m "콘텐츠 자동 업데이트"
             git push
+            sleep 90
+            python3 scripts/indexnow.py
           fi
