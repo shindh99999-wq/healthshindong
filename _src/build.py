@@ -47,7 +47,8 @@ ASSET_V = "20261214b"  # 디자인(css/js)을 바꾸면 이 값을 바꿔야 방
 
 PAGES = [
     # key, path(site), file(preview), nav label, title, description, eyebrow
-    ("home", "", "index.html", "홈", "부산재활PT · 부산교대PT | 원앤온리PT 부산교대점 동훈쌤",
+    # 첫 주소(/)는 '할인 평가' 페이지, 기존 홈은 home/ 으로 (2026-12-14, 훈 요청)
+    ("home", "home/", "home.html", "홈", "원앤온리PT 부산교대점 동훈쌤 · 부산 1:1 재활PT 안내",
      "부산교대역 인근 1:1 재활PT, 원앤온리PT 부산교대점 동훈쌤(신동훈)입니다. 허리·무릎·발목 통증이 있는 분과 수술 후 운동 회복이 필요한 분의 움직임을 평가하고, 통증 관리와 움직임 개선을 위한 운동 방향을 함께 설정합니다."),
     ("about", "about/", "about.html", "소개", "동훈쌤 신동훈 소개 · 부산 재활PT 트레이너 | 원앤온리PT 부산교대점",
      "원앤온리PT 부산교대점 대표 신동훈(동훈쌤) 소개. 부산외국어대학교 스포츠재활 석사, KESRA 한국운동과학연구협회 MASTER 강사. 경력·자격과 1:1 재활PT 비용을 안내합니다."),
@@ -61,10 +62,13 @@ PAGES = [
      "부산교대 재활PT 상담 문의. 네이버 예약, 전화 0507-1471-0290, 인스타그램 DM으로 문의하세요. 통증·수술 후 재활·대사성 질환 운동에 관해 자주 묻는 질문도 확인할 수 있습니다."),
 ]
 # 메뉴 맨 앞 '할인 평가' 전용 페이지 (promo.py)
-PAGES.append(("assessment", "assessment/", "assessment.html", f"{PRICE_OFF}만 원 할인 평가",
-              "근신경계 기능·움직임 평가 (MAT) | 부산교대 재활PT 동훈쌤",
+PAGES.append(("assessment", "", "index.html", f"{PRICE_OFF}만 원 할인 평가",
+              "부산재활PT · 부산교대PT | 근신경계 기능·움직임 평가 · 원앤온리PT 부산교대점 동훈쌤",
               f"쉬어도, 운동해도 같은 곳이 계속 불편하다면. 원앤온리PT 부산교대점 신동훈 대표가 50분 1:1로 진행하는 MAT 근신경계 기능·움직임 평가. 네이버 예약 시 알림받기 쿠폰으로 {PRICE_OFF}만 원 할인, {PRICE_NOW}만 원. 등록 권유 없음."))
 HOT = "assessment"
+ROOT_KEY = HOT  # 첫 주소(/)에 보이는 페이지
+def is_root(c):
+    return P[c][1] == ""
 def nav_label(k):
     return "🔥 " + P[k][3] if k == HOT else P[k][3]
 def nav_cls(k):
@@ -80,7 +84,7 @@ def focus_href(cur, k):
 def href(cur, target, anchor=""):
     if MODE == "preview":
         return P[target][2] + anchor
-    up = "" if cur == "home" else "../"
+    up = "" if is_root(cur) else "../"
     path = P[target][1]
     return (up + path if (up + path) else "./") + anchor
 
@@ -121,7 +125,7 @@ def header(cur):
         for k in [HOT, "home", "about", "program", "center", "content", "consult"])
     return f'''<header class="top">
   <div class="wrap">
-    <a class="brand" href="{href(cur, "home")}"><b>동훈쌤</b><span>재활PT 신동훈</span></a>
+    <a class="brand" href="{href(cur, ROOT_KEY)}"><b>동훈쌤</b><span>재활PT 신동훈</span></a>
     <nav class="nav" aria-label="주요 메뉴">
 {links}
     </nav>
@@ -346,7 +350,7 @@ def body(cur):
         hero = hero.replace("<span>재활PT 트레이너 · 동훈쌤</span>", "<span>대표 · 재활PT 트레이너</span>")
         hero = hero.replace(f'href="{href(cur, "consult")}" data-track="lead_intent" data-location="hero">상담 문의하기',
                             f'href="{BOOK}" target="_blank" rel="noopener" data-track="lead" data-method="naver_booking" data-location="hero">네이버로 예약하기')
-        return f'''{event_section(BOOK)}{promo_section(BOOK, more_href=href(cur, HOT))}{hero}
+        return f'''{event_section(BOOK)}{hero}
 
   <section class="block">
     <div class="wrap">
@@ -372,7 +376,7 @@ def body(cur):
 {band(cur)}'''
 
     if cur == HOT:
-        return assessment_body(BOOK, img_prefix="" if MODE == "preview" else "../")
+        return assessment_body(BOOK, img_prefix="" if (MODE == "preview" or is_root(cur)) else "../")
 
     if cur == "about":
         sec = strip_head(ABOUT).replace('<section class="block" id="about">', '<section class="block first">')
@@ -448,11 +452,11 @@ def jsonld(cur):
             g["hasMap"] = gmap
             g["sameAs"] = list(dict.fromkeys(list(g.get("sameAs", [])) + [gmap, BOOK]))
     out = {"@context": "https://schema.org", "@graph": graph}
-    if cur != "home":
+    if not is_root(cur):
         out["@graph"] = out["@graph"] + [{
             "@type": "BreadcrumbList",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "홈", "item": abs_url("home")},
+                {"@type": "ListItem", "position": 1, "name": "홈", "item": abs_url(ROOT_KEY)},
                 {"@type": "ListItem", "position": 2, "name": P[cur][3], "item": abs_url(cur)}]}]
     if cur in TOPICS:
         t = TOPICS[cur]
@@ -578,7 +582,7 @@ def head(cur, prev_main=False):
 <meta name="twitter:card" content="summary_large_image">
 {ICON}
 {FONTS}
-<link rel="stylesheet" href="{'' if cur == 'home' else '../'}assets/site.css?v={ASSET_V}">
+<link rel="stylesheet" href="{'' if is_root(cur) else '../'}assets/site.css?v={ASSET_V}">
 <script type="application/ld+json">
 {jsonld(cur)}
 </script>
@@ -590,11 +594,11 @@ def navrow(cur):
 
 def render(cur):
     hdr = header(cur).replace("  </div>\n</header>", "  </div>\n  " + navrow(cur) + "\n</header>")
-    img = "images/shin-donghun-donghunssam.webp" if (MODE == "preview" or cur == "home") else "../images/shin-donghun-donghunssam.webp"
+    img = "images/shin-donghun-donghunssam.webp" if (MODE == "preview" or is_root(cur)) else "../images/shin-donghun-donghunssam.webp"
     main = body(cur).replace('src="images/shin-donghun-donghunssam.webp"', f'src="{img}"')
     script = (f"<script>\n{JS}</script>" if MODE == "preview"
-              else f'<script src="{"" if cur == "home" else "../"}assets/site.js?v={ASSET_V}" defer></script>')
-    strip = event_strip("" if cur == "home" else href(cur, "home"), with_script=(cur != "home"))
+              else f'<script src="{"" if is_root(cur) else "../"}assets/site.js?v={ASSET_V}" defer></script>')
+    strip = event_strip("" if is_root(cur) else href(cur, ROOT_KEY), with_script=(not is_root(cur)))
     inner = f"{strip}{hdr}\n\n<main>\n{main}\n</main>\n\n{footer(cur)}\n\n{script}\n"
     if MODE == "preview" and cur == "home":
         return head(cur) + "\n" + inner
@@ -611,7 +615,7 @@ def main():
         (OUT / "assets/site.js").write_text(JS, encoding="utf-8")
     if MODE == "site":
         # 없는 주소로 들어왔을 때 보여줄 404 페이지 (검색엔진에는 색인하지 않음)
-        nf = render("home")
+        nf = render(ROOT_KEY)
         head_part, rest = nf.split("<main>", 1)
         tail = rest.split("</main>", 1)[1]
         nf = head_part + """<main>
