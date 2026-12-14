@@ -413,6 +413,7 @@ h2.sub { font-size: clamp(24px, 3.4vw, 30px); }
 @media (min-width: 900px) { .pr-card { grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; } }
 .pr-badge { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: var(--amber); color: var(--amber-ink); font-size: 13.5px; font-weight: 700; }
 .pr-card h2 { color: #fff; font-size: clamp(30px, 4.8vw, 46px); }
+.pr-card h2 .nw { display: inline-block; }
 .pr-q { margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; color: #FFE2A3; }
 .pr-sub { margin-top: 12px; font-size: 16.5px; color: rgba(243,246,244,.9); max-width: 46ch; }
 .pr-check { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }

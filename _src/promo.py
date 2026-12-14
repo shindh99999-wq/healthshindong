@@ -19,7 +19,7 @@ def promo_section(book, img_prefix=""):
       <div class="pr-card">
         <div class="pr-text">
           <p class="pr-badge">NEW · 1회 단독 상품</p>
-          <h2 id="promoTitle">근신경계 기능 · 움직임 평가</h2>
+          <h2 id="promoTitle"><span class="nw">근신경계 기능,</span> <span class="nw">움직임 평가</span></h2>
           <p class="pr-q">쉬어도, 운동해도<br>같은 곳이 계속 불편하신가요?</p>
           <p class="pr-sub">아픈 부위가 아니라 제 역할을 못 하는 근육이 원인일 수 있어요. MAT(근육 활성화 기법) 평가로 내 몸에서 약해진 연결 고리를 찾아드립니다.</p>
           <ul class="pr-check">
@@ -57,6 +57,7 @@ PROMO_CSS = """
 @media (min-width: 900px) { .pr-card { grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; } }
 .pr-badge { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: var(--amber); color: var(--amber-ink); font-size: 13.5px; font-weight: 700; }
 .pr-card h2 { color: #fff; font-size: clamp(30px, 4.8vw, 46px); }
+.pr-card h2 .nw { display: inline-block; }
 .pr-q { margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; color: #FFE2A3; }
 .pr-sub { margin-top: 12px; font-size: 16.5px; color: rgba(243,246,244,.9); max-width: 46ch; }
 .pr-check { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
