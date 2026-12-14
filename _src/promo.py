@@ -11,6 +11,7 @@ KAKAO = "https://pf.kakao.com/_zvyxmX/chat"
 PRICE_FULL = 10   # 정가 (만 원)
 PRICE_OFF = 7     # 네이버 알림받기 쿠폰 할인 (만 원)
 PRICE_NOW = PRICE_FULL - PRICE_OFF
+PROMO_END = "2027년 2월 28일"  # 할인 쿠폰 마감일 (화면에 그대로 표시)
 NAV_LABEL = f"🔥 {PRICE_OFF}만 원 할인 평가"
 
 CHECKS = [
@@ -25,7 +26,7 @@ def _offer(book, loc, more_href=""):
     """가격 + 큰 네이버 예약 버튼 묶음 (홈·전용 페이지 공통)"""
     more = (f'\n            <a class="pr-more" href="{more_href}">평가 자세히 보기 →</a>' if more_href else "")
     return f'''          <div class="pr-offer">
-            <p class="pr-flag">네이버 예약 고객 한정</p>
+            <p class="pr-flag">네이버 예약 고객 한정 · {PROMO_END}까지</p>
             <div class="pr-price">
               <p class="pr-was">정가 <s>{PRICE_FULL}만 원</s></p>
               <p class="pr-off"><b>{PRICE_OFF}만 원</b> 할인</p>
@@ -84,7 +85,7 @@ def assessment_body(book, img_prefix="../"):
     steps_html = "\n".join(f"        <li><b>{a}</b><span>{b}</span></li>" for a, b in steps)
     faq = [
         ("평가만 받고 끝내도 되나요?", "네. 1회 단독 상품이라 평가와 결과 설명까지 받고 끝내셔도 됩니다. 따로 PT 등록을 권하지 않습니다."),
-        (f"{PRICE_OFF}만 원 할인은 어떻게 받나요?", f"네이버 예약 화면에서 ‘알림받기’를 누르면 {PRICE_OFF}만 원 할인 쿠폰이 지급됩니다. 예약할 때 쿠폰을 적용하면 정가 {PRICE_FULL}만 원이 {PRICE_NOW}만 원이 됩니다."),
+        (f"{PRICE_OFF}만 원 할인은 어떻게 받나요?", f"네이버 예약 화면에서 ‘알림받기’를 누르면 {PRICE_OFF}만 원 할인 쿠폰이 지급됩니다. 예약할 때 쿠폰을 적용하면 정가 {PRICE_FULL}만 원이 {PRICE_NOW}만 원이 됩니다. 할인은 {PROMO_END}까지예요."),
         ("누가 평가하나요?", "스포츠재활 석사, MAT(Muscle Activation Technique) 과정을 이수한 신동훈 대표가 50분 동안 1:1로 직접 진행합니다."),
         ("병원 진료를 대신하나요?", "아닙니다. 운동 방향을 찾기 위한 움직임 평가이며 의학적 진단을 대신하지 않습니다. 통증이 심하거나 갑자기 생겼다면 먼저 병원 진료를 받아 주세요."),
         ("편한 옷을 가져가야 하나요?", "움직임을 보기 편한 옷이면 좋아요. 반바지나 레깅스처럼 무릎과 발목이 보이는 옷을 추천합니다."),
@@ -132,6 +133,7 @@ def assessment_body(book, img_prefix="../"):
     <div class="wrap">
       <div class="pr-final">
         <p class="pr-final-t">정가 <s>{PRICE_FULL}만 원</s> → 네이버 예약 시 <b>{PRICE_NOW}만 원</b></p>
+        <p class="pr-end">할인 쿠폰은 {PROMO_END}까지</p>
         <a class="btn pr-naver" href="{book}" target="_blank" rel="noopener" data-track="lead" data-method="naver_booking" data-location="assessment_bottom"><span class="pr-n">N</span>네이버 예약하고 {PRICE_OFF}만 원 할인받기</a>
         <p class="pr-how">‘알림받기’ 누르고 쿠폰 받기 → 시간 선택 → 예약 완료</p>
       </div>
@@ -181,6 +183,7 @@ PROMO_CSS = """
 .pr-final-t { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.35; }
 .pr-final-t b { color: #C8410F; }
 .pr-final .pr-naver { max-width: 520px; }
+.pr-end { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #E8501A; color: #fff; font-size: 14px; font-weight: 800; }
 /* 메뉴 맨 앞 '할인 평가' 강조 */
 .nav a.nav-hot, .navrow a.nav-hot { color: #C8410F; font-weight: 800; }
 .navrow a.nav-hot { background: #FFF1E8; border-color: #F5B48F; }
