@@ -9,7 +9,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from topics import TOPICS  # 허리재활·무릎재활 페이지 내용
 from event import event_section, event_strip, EVENT_CSS  # 11월 5주년 이벤트 (11/30까지)
-from promo import promo_section, PROMO_CSS  # 홈 첫 화면: 근신경계 기능·움직임 평가
+from promo import promo_section, assessment_body, PROMO_CSS, PRICE_OFF, PRICE_NOW  # 근신경계 기능·움직임 평가 (홈 첫 화면 + 메뉴 맨 앞 페이지)
 ONE = (HERE / "onepage.html").read_text(encoding="utf-8")
 MODE = sys.argv[1] if len(sys.argv) > 1 else "site"
 SITE = HERE.parent  # 저장소 루트 (_src 의 상위 폴더)
@@ -60,6 +60,15 @@ PAGES = [
     ("consult", "consult/", "consult.html", "상담 문의", "재활PT 상담·예약 | 원앤온리PT 부산교대점 동훈쌤",
      "부산교대 재활PT 상담 문의. 네이버 예약, 전화 0507-1471-0290, 인스타그램 DM으로 문의하세요. 통증·수술 후 재활·대사성 질환 운동에 관해 자주 묻는 질문도 확인할 수 있습니다."),
 ]
+# 메뉴 맨 앞 '할인 평가' 전용 페이지 (promo.py)
+PAGES.append(("assessment", "assessment/", "assessment.html", f"{PRICE_OFF}만 원 할인 평가",
+              "근신경계 기능·움직임 평가 (MAT) | 부산교대 재활PT 동훈쌤",
+              f"쉬어도, 운동해도 같은 곳이 계속 불편하다면. 원앤온리PT 부산교대점 신동훈 대표가 50분 1:1로 진행하는 MAT 근신경계 기능·움직임 평가. 네이버 예약 시 알림받기 쿠폰으로 {PRICE_OFF}만 원 할인, {PRICE_NOW}만 원. 등록 권유 없음."))
+HOT = "assessment"
+def nav_label(k):
+    return "🔥 " + P[k][3] if k == HOT else P[k][3]
+def nav_cls(k):
+    return ' class="nav-hot"' if k == HOT else ""
 for _k, _t in TOPICS.items():
     PAGES.append((_k, _t["path"], _t["file"], _t["label"], _t["title"], _t["desc"]))
 P = {p[0]: p for p in PAGES}
@@ -108,8 +117,8 @@ def tags(cur):
 # ---------------- 공통 조각 ----------------
 def header(cur):
     links = "\n".join(
-        f'      <a href="{href(cur, k)}"{CUR if k == cur else ""}>{P[k][3]}</a>'
-        for k in ["about", "program", "center", "content", "consult"])
+        f'      <a href="{href(cur, k)}"{nav_cls(k)}{CUR if k == cur else ""}>{nav_label(k)}</a>'
+        for k in [HOT, "about", "program", "center", "content", "consult"])
     return f'''<header class="top">
   <div class="wrap">
     <a class="brand" href="{href(cur, "home")}"><b>동훈쌤</b><span>재활PT 신동훈</span></a>
@@ -121,7 +130,7 @@ def header(cur):
 </header>'''
 
 def footer(cur):
-    links = " · ".join(f'<a href="{href(cur, k)}">{P[k][3]}</a>' for k in ["home", "about", "program", "back", "knee", "ankle", "surgery", "center", "content", "consult"])
+    links = " · ".join(f'<a href="{href(cur, k)}">{P[k][3]}</a>' for k in ["home", HOT, "about", "program", "back", "knee", "ankle", "surgery", "center", "content", "consult"])
     return f'''<footer>
   <div class="wrap">
     <p class="flinks">{links}</p>
@@ -337,7 +346,7 @@ def body(cur):
         hero = hero.replace("<span>재활PT 트레이너 · 동훈쌤</span>", "<span>대표 · 재활PT 트레이너</span>")
         hero = hero.replace(f'href="{href(cur, "consult")}" data-track="lead_intent" data-location="hero">상담 문의하기',
                             f'href="{BOOK}" target="_blank" rel="noopener" data-track="lead" data-method="naver_booking" data-location="hero">네이버로 예약하기')
-        return f'''{event_section(BOOK)}{promo_section(BOOK)}{hero}
+        return f'''{event_section(BOOK)}{promo_section(BOOK, more_href=href(cur, HOT))}{hero}
 
   <section class="block">
     <div class="wrap">
@@ -361,6 +370,9 @@ def body(cur):
   </section>
 
 {band(cur)}'''
+
+    if cur == HOT:
+        return assessment_body(BOOK, img_prefix="" if MODE == "preview" else "../")
 
     if cur == "about":
         sec = strip_head(ABOUT).replace('<section class="block" id="about">', '<section class="block first">')
@@ -574,7 +586,7 @@ def head(cur, prev_main=False):
 
 def navrow(cur):
     return '<nav class="navrow" aria-label="페이지 메뉴">' + "".join(
-        f'<a href="{href(cur, k)}"{CUR if k == cur else ""}>{P[k][3]}</a>' for k in ["home", "about", "program", "center", "content", "consult"]) + "</nav>"
+        f'<a href="{href(cur, k)}"{nav_cls(k)}{CUR if k == cur else ""}>{nav_label(k)}</a>' for k in [HOT, "home", "about", "program", "center", "content", "consult"]) + "</nav>"
 
 def render(cur):
     hdr = header(cur).replace("  </div>\n</header>", "  </div>\n  " + navrow(cur) + "\n</header>")

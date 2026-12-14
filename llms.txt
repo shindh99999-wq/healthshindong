@@ -42,6 +42,7 @@
 
 ## 페이지
 - [홈](https://www.healthshindong.com/)
+- [근신경계 기능·움직임 평가 (1회 단독, 50분 1:1, 네이버 예약 알림받기 쿠폰 시 3만 원)](https://www.healthshindong.com/assessment/)
 - [소개](https://www.healthshindong.com/about/)
 - [운동 프로그램](https://www.healthshindong.com/program/)
 - [부산 허리재활 PT](https://www.healthshindong.com/back/): 허리디스크, 허리 수술 후 재활, 오래 앉으면 아픈 허리
