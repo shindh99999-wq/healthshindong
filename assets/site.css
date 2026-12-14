@@ -409,56 +409,64 @@ h2.sub { font-size: clamp(24px, 3.4vw, 30px); }
 
 /* ---------- 근신경계 기능·움직임 평가 (홈 첫 화면 + assessment 페이지) ---------- */
 .promo { padding-block: 24px 8px; scroll-margin-top: 70px; }
+/* 글꼴: 홍보 영역은 굵고 선명한 Pretendard로 통일 */
+.promo, .pr-final { font-family: var(--display); letter-spacing: -.01em; }
 .pr-card { display: grid; gap: 28px; padding: clamp(20px, 4vw, 44px); border-radius: 24px; background: var(--pine); color: #F3F6F4; box-shadow: 0 18px 40px -20px rgba(22,78,69,.6); }
 @media (min-width: 900px) { .pr-card { grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; } }
-.pr-badge { display: inline-block; margin: 0 0 12px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 13.5px; font-weight: 700; }
+.pr-badge { display: inline-block; margin: 0 0 12px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 15px; font-weight: 700; }
 .pr-title { font-family: var(--display); font-weight: 800; color: #fff; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.2; letter-spacing: -.01em; }
 .pr-title .nw { display: inline-block; }
-.pr-q { margin-top: 12px; font-family: var(--display); font-weight: 700; font-size: clamp(18px, 2.4vw, 22px); line-height: 1.45; color: #FFE2A3; }
+.pr-q { margin-top: 12px; font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.6vw, 24px); line-height: 1.45; color: #FFE2A3; }
 .pr-offer { margin-top: 26px; position: relative; display: grid; gap: 14px; padding: 24px clamp(16px, 2.6vw, 24px) 18px; border-radius: 20px; background: var(--surface); color: var(--ink); }
-.pr-flag { position: absolute; top: -14px; left: 18px; padding: 4px 12px; border-radius: 999px; background: #E8501A; color: #fff; font-size: 13.5px; font-weight: 800; }
+.pr-flag { position: absolute; top: -15px; left: 18px; padding: 5px 13px; border-radius: 999px; background: #E8501A; color: #fff; font-size: 14.5px; font-weight: 800; }
 .pr-price { display: grid; gap: 2px; }
-.pr-was { color: var(--muted); font-size: 16px; }
+.pr-was { color: var(--ink); font-size: clamp(22px, 3vw, 26px); font-weight: 700; line-height: 1.3; }
+.pr-was s, .pr-final-t s { text-decoration-thickness: 3px; text-decoration-color: #E8501A; }
 .pr-off { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.6vw, 40px); line-height: 1.15; color: #C8410F; }
 .pr-off b { display: inline-block; font-size: clamp(48px, 8vw, 68px); line-height: 1; letter-spacing: -.02em; transform: rotate(-2deg); }
-.pr-now { font-size: 18px; font-weight: 700; }
-.pr-now b { font-family: var(--display); font-weight: 800; font-size: 26px; background: linear-gradient(transparent 60%, #FFE08A 60%); }
-.pr-naver { width: 100%; min-height: 64px; padding: 10px 18px; border-radius: 16px; font-size: clamp(17px, 2.2vw, 20px); font-weight: 800; line-height: 1.3; text-align: center; background: #03C75A; color: #fff; box-shadow: 0 0 0 0 rgba(3,199,90,.6); animation: prPulse 2.2s ease-out infinite; }
+.pr-now { font-size: 20px; font-weight: 700; }
+.pr-now b { font-family: var(--display); font-weight: 800; font-size: 30px; background: linear-gradient(transparent 60%, #FFE08A 60%); }
+.pr-naver { width: 100%; min-height: 64px; padding: 10px 18px; border-radius: 16px; font-family: var(--display); font-size: clamp(18px, 2.4vw, 21px); font-weight: 800; line-height: 1.3; text-align: center; background: #03C75A; color: #fff; box-shadow: 0 0 0 0 rgba(3,199,90,.6); animation: prPulse 2.2s ease-out infinite; }
 .pr-naver:hover { background: #02B350; }
 .pr-n { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: #fff; color: #03C75A; font: 900 17px/1 Arial, sans-serif; }
 @keyframes prPulse { 0% { box-shadow: 0 0 0 0 rgba(3,199,90,.55); } 70% { box-shadow: 0 0 0 14px rgba(3,199,90,0); } 100% { box-shadow: 0 0 0 0 rgba(3,199,90,0); } }
 @media (prefers-reduced-motion: reduce) { .pr-naver { animation: none; } }
-.pr-how { font-size: 14.5px; color: var(--muted); text-align: center; }
+.pr-how { font-size: 16px; font-weight: 500; color: #3B4A45; text-align: center; line-height: 1.55; }
 .pr-how b { color: var(--ink); }
-.pr-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; font-size: 14px; color: var(--muted); }
+.pr-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; font-size: 15.5px; color: var(--muted); }
 .pr-alt a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .pr-alt a:hover { color: var(--pine); }
 .pr-alt a.pr-more { flex-basis: 100%; text-align: center; color: var(--pine); }
 .pr-detail { display: grid; gap: 16px; min-width: 0; }
 .pr-thumb { margin: 0; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0f3a33; }
 .pr-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.pr-sub { font-size: 16px; color: rgba(243,246,244,.92); }
+.pr-sub { font-size: 17.5px; font-weight: 500; line-height: 1.65; color: #fff; }
 .pr-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.pr-check li { position: relative; padding-left: 30px; font-size: 15.5px; font-weight: 500; }
-.pr-check li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 21px; height: 21px; border-radius: 50%; background: var(--amber); color: var(--amber-ink); font-size: 13px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+.pr-check li { position: relative; padding-left: 32px; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.pr-check li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--amber); color: var(--amber-ink); font-size: 13px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
 .pr-meta { display: flex; flex-wrap: wrap; gap: 8px; }
-.pr-meta span { padding: 5px 12px; border-radius: 8px; background: rgba(255,255,255,.14); font-size: 14px; font-weight: 600; }
+.pr-meta span { padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,.16); font-size: 15px; font-weight: 700; }
 .pr-final { display: grid; gap: 14px; justify-items: center; text-align: center; padding: clamp(24px, 4vw, 40px); border-radius: 20px; background: var(--pine-soft); }
 .pr-final-t { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.35; }
 .pr-final-t b { color: #C8410F; }
 .pr-final .pr-naver { max-width: 520px; }
-.pr-end { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #E8501A; color: #fff; font-size: 14px; font-weight: 800; }
+.pr-end { display: inline-block; padding: 5px 13px; border-radius: 999px; background: #E8501A; color: #fff; font-size: 15px; font-weight: 800; }
 /* 메뉴 맨 앞 '할인 평가' 강조 */
+.nav a { white-space: nowrap; }
+/* 메뉴가 7개라 좁은 PC 화면(860~1099px)에서는 아래 줄 메뉴로 보여줌 */
+@media (min-width: 860px) and (max-width: 1099px) { .nav { display: none; } .navrow { display: flex; } }
 .nav a.nav-hot, .navrow a.nav-hot { color: #C8410F; font-weight: 800; }
 .navrow a.nav-hot { background: #FFF1E8; border-color: #F5B48F; }
 .nav a.nav-hot[aria-current="page"], .navrow a.nav-hot[aria-current="page"] { background: #E8501A; color: #fff; border-color: #E8501A; }
 .nav a.nav-hot[aria-current="page"] { padding: 4px 10px; border-radius: 999px; }
 :root[data-theme="dark"] .pr-card { background: #123d36; }
+:root[data-theme="dark"] .pr-how { color: var(--muted); }
 :root[data-theme="dark"] .pr-off, :root[data-theme="dark"] .pr-final-t b { color: #FF8A5B; }
 :root[data-theme="dark"] .pr-now b { background: linear-gradient(transparent 60%, #6b5413 60%); }
 :root[data-theme="dark"] .navrow a.nav-hot:not([aria-current]) { background: #3a2116; border-color: #6b3a22; color: #FF9E73; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pr-card { background: #123d36; }
+  :root:not([data-theme="light"]) .pr-how { color: var(--muted); }
   :root:not([data-theme="light"]) .pr-off, :root:not([data-theme="light"]) .pr-final-t b { color: #FF8A5B; }
   :root:not([data-theme="light"]) .pr-now b { background: linear-gradient(transparent 60%, #6b5413 60%); }
   :root:not([data-theme="light"]) .navrow a.nav-hot:not([aria-current]) { background: #3a2116; border-color: #6b3a22; color: #FF9E73; }
