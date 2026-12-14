@@ -54,7 +54,8 @@ def promo_section(book, img_prefix="", more_href="", loc="promo", tag="h2"):
         </div>
         <div class="pr-detail">
           <figure class="pr-thumb"><img src="{img_prefix}images/mat-assessment.webp" width="960" height="540" alt="동훈쌤이 누운 회원의 다리 움직임을 평가하는 모습, 발이 문제가 아니었던 실제 재활 사례" fetchpriority="high"></figure>
-          <p class="pr-sub">아픈 부위가 아니라 제 역할을 못 하는 근육이 원인일 수 있어요. MAT(근육 활성화 기법) 평가로 내 몸에서 약해진 연결 고리를 찾아드립니다.</p>
+          <p class="pr-sub">아픈 부위가 아니라 제 역할을 못 하는 근육이 원인일 수 있어요. MAT(근신경계 불기능 교정 테크닉) 평가로 내 몸에서 약해진 연결 고리를 찾아드립니다.</p>
+          <p class="pr-why"><b>평가 없이 하는 운동은 위험하고 비효율적이에요.</b> 불편함의 정확한 기능적 원인을 먼저 확인하고, 그 원인에 맞는 운동을 해야 합니다.</p>
           <ul class="pr-check">
 {checks}
           </ul>
@@ -86,13 +87,41 @@ def assessment_body(book, img_prefix="../"):
     faq = [
         ("평가만 받고 끝내도 되나요?", "네. 1회 단독 상품이라 평가와 결과 설명까지 받고 끝내셔도 됩니다. 따로 PT 등록을 권하지 않습니다."),
         (f"{PRICE_OFF}만 원 할인은 어떻게 받나요?", f"네이버 예약 화면에서 ‘알림받기’를 누르면 {PRICE_OFF}만 원 할인 쿠폰이 지급됩니다. 예약할 때 쿠폰을 적용하면 정가 {PRICE_FULL}만 원이 {PRICE_NOW}만 원이 됩니다. 할인은 {PROMO_END}까지예요."),
-        ("누가 평가하나요?", "스포츠재활 석사, MAT(Muscle Activation Technique) 과정을 이수한 신동훈 대표가 50분 동안 1:1로 직접 진행합니다."),
+        ("누가 평가하나요?", "스포츠재활 석사, MAT(근신경계 불기능 교정 테크닉, Muscle Activation Technique) 과정을 이수한 신동훈 대표가 50분 동안 1:1로 직접 진행합니다."),
         ("병원 진료를 대신하나요?", "아닙니다. 운동 방향을 찾기 위한 움직임 평가이며 의학적 진단을 대신하지 않습니다. 통증이 심하거나 갑자기 생겼다면 먼저 병원 진료를 받아 주세요."),
         ("편한 옷을 가져가야 하나요?", "움직임을 보기 편한 옷이면 좋아요. 반바지나 레깅스처럼 무릎과 발목이 보이는 옷을 추천합니다."),
     ]
     faq_html = "\n".join(f"        <div><dt>{q}</dt><dd>{a}</dd></div>" for q, a in faq)
     top = promo_section(book, img_prefix=img_prefix, loc="assessment_top", tag="h1")
     return f'''{top}
+  <section class="block">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">왜 평가부터 할까요?</p>
+        <h2>원인을 모르고 하는 운동은<br>위험하고, 비효율적입니다</h2>
+        <p class="lead">어디가 왜 불편한지 모른 채 운동하면, 제 역할을 못 하는 근육 대신 다른 관절과 근육이 계속 무리하게 됩니다. 열심히 할수록 같은 곳이 다시 불편해지고, 시간과 비용만 늘어날 수 있어요. 그래서 동훈쌤은 운동 전에 평가부터 합니다.</p>
+      </div>
+      <div class="vs">
+        <div class="vs-col vs-bad">
+          <p class="vs-h">평가 없이 운동하면</p>
+          <ul>
+            <li>아픈 곳만 풀고 강화해서, 원인은 그대로 남아요</li>
+            <li>약해진 근육 대신 다른 곳이 무리해 새로운 불편함이 생길 수 있어요</li>
+            <li>효과 없는 운동에 시간과 비용을 쓰게 돼요</li>
+          </ul>
+        </div>
+        <div class="vs-col vs-good">
+          <p class="vs-h">평가 후 운동하면</p>
+          <ul>
+            <li>어느 근육이 제 역할을 못 하는지, 불편함의 기능적 원인을 확인해요</li>
+            <li>그 원인에 맞는 운동만 골라 안전하게 시작해요</li>
+            <li>필요한 운동부터 하니 헛걸음 없이 변화를 확인할 수 있어요</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block">
     <div class="wrap">
       <div class="head">
@@ -177,6 +206,20 @@ PROMO_CSS = """
 .pr-thumb { margin: 0; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0f3a33; }
 .pr-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .pr-sub { font-size: 17.5px; font-weight: 500; line-height: 1.65; color: #fff; }
+.pr-why { padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.1); border-left: 4px solid var(--amber); font-size: 16.5px; font-weight: 500; line-height: 1.6; color: #fff; }
+.pr-why b { color: #FFE2A3; font-weight: 800; }
+.vs { display: grid; gap: 14px; }
+@media (min-width: 760px) { .vs { grid-template-columns: 1fr 1fr; } }
+.vs-col { padding: 22px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); font-family: var(--display); }
+.vs-h { font-weight: 800; font-size: 20px; margin-bottom: 12px; }
+.vs-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.vs-col li { position: relative; padding-left: 30px; font-size: 16.5px; font-weight: 500; line-height: 1.55; }
+.vs-col li::before { position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1; }
+.vs-bad .vs-h { color: #C8410F; }
+.vs-bad li::before { content: "✕"; background: #FDE3D7; color: #C8410F; }
+.vs-good { border-color: var(--pine); box-shadow: 0 0 0 1px var(--pine) inset; }
+.vs-good .vs-h { color: var(--pine); }
+.vs-good li::before { content: "✓"; background: var(--pine); color: #fff; }
 .pr-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .pr-check li { position: relative; padding-left: 32px; font-size: 17px; font-weight: 600; line-height: 1.5; }
 .pr-check li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--amber); color: var(--amber-ink); font-size: 13px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
