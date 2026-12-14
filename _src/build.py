@@ -9,7 +9,8 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from topics import TOPICS  # 허리재활·무릎재활 페이지 내용
 from event import event_section, event_strip, EVENT_CSS  # 11월 5주년 이벤트 (11/30까지)
-from promo import promo_section, assessment_body, PROMO_CSS, PRICE_OFF, PRICE_NOW  # 근신경계 기능·움직임 평가 (홈 첫 화면 + 메뉴 맨 앞 페이지)
+from promo import promo_section, assessment_body, PROMO_CSS, PRICE_OFF, PRICE_NOW, PRICE_FULL, PROMO_END, PROMO_ON, CHECKS, ASSESS_FAQ
+from faq import FAQ_GROUPS, FAQ_ALL  # 자주 묻는 질문 페이지 내용  # 근신경계 기능·움직임 평가 (홈 첫 화면 + 메뉴 맨 앞 페이지)
 ONE = (HERE / "onepage.html").read_text(encoding="utf-8")
 MODE = sys.argv[1] if len(sys.argv) > 1 else "site"
 SITE = HERE.parent  # 저장소 루트 (_src 의 상위 폴더)
@@ -60,6 +61,8 @@ PAGES = [
      "부산교대 재활PT 동훈쌤의 실제 PT 후기와 회원 사례, 유튜브 건강신동 동훈쌤 영상과 건강·운동 정보 글을 모아 봅니다."),
     ("consult", "consult/", "consult.html", "상담 문의", "재활PT 상담·예약 | 원앤온리PT 부산교대점 동훈쌤",
      "부산교대 재활PT 상담 문의. 네이버 예약, 전화 0507-1471-0290, 인스타그램 DM으로 문의하세요. 통증·수술 후 재활·대사성 질환 운동에 관해 자주 묻는 질문도 확인할 수 있습니다."),
+    ("faq", "faq/", "faq.html", "자주 묻는 질문", "부산교대역 PT 자주 묻는 질문 · 주차·비용·평가·허리·무릎·수술 후 재활 | 원앤온리PT 부산교대점",
+     "부산교대역 1:1 PT 원앤온리PT 부산교대점에 많이 묻는 질문. 위치와 주차, 운영 시간, 예약 방법, PT 비용, 근신경계 기능·움직임 평가, 허리·무릎 통증 운동, 수술 후 재활 운동까지 한곳에 정리했습니다."),
 ]
 # 메뉴 맨 앞 '할인 평가' 전용 페이지 (promo.py)
 PAGES.append(("assessment", "", "index.html", f"{PRICE_OFF}만 원 할인 평가",
@@ -134,7 +137,7 @@ def header(cur):
 </header>'''
 
 def footer(cur):
-    links = " · ".join(f'<a href="{href(cur, k)}">{P[k][3]}</a>' for k in ["home", HOT, "about", "program", "back", "knee", "ankle", "surgery", "center", "content", "consult"])
+    links = " · ".join(f'<a href="{href(cur, k)}">{P[k][3]}</a>' for k in ["home", HOT, "about", "program", "back", "knee", "ankle", "surgery", "center", "content", "consult", "faq"])
     return f'''<footer>
   <div class="wrap">
     <p class="flinks">{links}</p>
@@ -247,10 +250,25 @@ DIRECTIONS = '''  <section class="block">
       <dl class="who-list">
           <div><dt>지하철</dt><dd>부산교대역(1호선) 4번 출구에서 걸어서 5분 이내입니다. 동래, 연산동, 온천장 쪽에서 오시는 회원분들도 많이 다니세요.</dd></div>
           <div><dt>건물</dt><dd>삼익퓨처타워상가 3층 306호입니다. 건물 앞에서 위치가 헷갈리시면 전화 0507-1471-0290으로 연락 주세요.</dd></div>
+          <div><dt>주차</dt><dd>주차할 수 있습니다. 처음 오실 때 주차 위치가 헷갈리시면 전화로 물어봐 주세요.</dd></div>
           <div><dt>첫 방문</dt><dd>예약제로 운영합니다. 네이버 예약이나 전화로 시간을 정한 뒤 오시면 상담과 움직임 평가부터 진행합니다.</dd></div>
       </dl>
     </div>
   </section>'''
+
+
+# ---------------- 자주 묻는 질문 페이지 (faq/, 내용은 faq.py) ----------------
+def faq_body(cur):
+    secs = []
+    for i, (title, items) in enumerate(FAQ_GROUPS):
+        rows = "\n".join(
+            f'        <div><dt>{q}</dt><dd>{a}' + (f' <a class="more" href="{href(cur, k)}">자세히 보기 →</a>' if k else "") + '</dd></div>'
+            for q, a, k in items)
+        cls = "block first" if i == 0 else "block"
+        secs.append(f'  <section class="{cls}">\n    <div class="wrap">\n      <div class="head"><h2>{title}</h2></div>\n'
+                    f'      <dl class="faq">\n{rows}\n      </dl>\n    </div>\n  </section>')
+    return page_head("자주 묻는 질문", "부산교대역 1:1 PT, 많이 물어보시는 것들",
+                     "위치와 주차, 비용, 평가, 허리·무릎 통증과 수술 후 운동까지 상담 전에 많이 묻는 질문을 모았습니다.") + "\n\n" + "\n\n".join(secs) + "\n\n" + band(cur)
 
 def topic_body(cur):
     t = TOPICS[cur]
@@ -375,6 +393,9 @@ def body(cur):
 
 {band(cur)}'''
 
+    if cur == "faq":
+        return faq_body(cur)
+
     if cur == HOT:
         return assessment_body(BOOK, img_prefix="" if (MODE == "preview" or is_root(cur)) else "../")
 
@@ -431,8 +452,18 @@ def body(cur):
         extra = (f'\n        <div><dt>{FAQ_PRICE_Q}</dt><dd>{FAQ_PRICE_A}</dd></div>'
                  f'\n        <div><dt>{FAQ_NEW_Q}</dt><dd>{FAQ_NEW_A}</dd></div>'
                  f'\n        <div><dt>{FAQ_DIET_Q}</dt><dd>{FAQ_DIET_A}</dd></div>')
-        faq = faq.replace('\n      </dl>', extra + '\n      </dl>')
+        more = f'\n      <p class="next"><a class="more" href="{href(cur, "faq")}">자주 묻는 질문 전체 보기 (주차·평가·수술 후 재활) →</a></p>'
+        faq = faq.replace('\n      </dl>', extra + '\n      </dl>' + more)
         return cons + "\n\n" + faq
+
+SOCIALS = [YT, "https://www.youtube.com/channel/UCLtCTZHiue8-5Cg2CtdZDSg", "https://www.instagram.com/__hun_d",
+           "https://www.tiktok.com/@healthshindong1", "http://pf.kakao.com/_zvyxmX"]
+ASSESS_OFFER = {
+    "@type": "Offer", "name": "근신경계 기능·움직임 평가 (50분 1:1)",
+    "price": PRICE_FULL * 10000, "priceCurrency": "KRW", "url": f"{DOMAIN}/",
+    "description": (f"정가 {PRICE_FULL}만 원. 네이버 예약 '알림받기' 쿠폰으로 {PRICE_OFF}만 원 할인, {PRICE_NOW}만 원 ({PROMO_END}까지). 등록 권유 없음."
+                    if PROMO_ON else f"1회 {PRICE_FULL}만 원. 등록 권유 없음."),
+}
 
 def jsonld(cur):
     graph = [g for g in GRAPH["@graph"] if g["@type"] != "FAQPage"]
@@ -450,7 +481,18 @@ def jsonld(cur):
             # 구글 지도(구글 비즈니스 프로필)와 네이버 플레이스의 같은 센터임을 알려줌
             gmap = "https://www.google.com/maps/search/?api=1&query=%EC%9B%90%EC%95%A4%EC%98%A8%EB%A6%ACPT+%EB%B6%80%EC%82%B0%EA%B5%90%EB%8C%80%EC%A0%90"
             g["hasMap"] = gmap
-            g["sameAs"] = list(dict.fromkeys(list(g.get("sameAs", [])) + [gmap, BOOK]))
+            g["sameAs"] = list(dict.fromkeys(list(g.get("sameAs", [])) + [gmap, BOOK] + SOCIALS))
+            g["address"] = {"@type": "PostalAddress", "streetAddress": "명륜로 2번길 7, 삼익퓨처타워상가 306호",
+                            "addressLocality": "연제구 거제동", "addressRegion": "부산광역시", "postalCode": "47514", "addressCountry": "KR"}
+            g["geo"] = {"@type": "GeoCoordinates", "latitude": 35.195174, "longitude": 129.080954}
+            g["amenityFeature"] = [{"@type": "LocationFeatureSpecification", "name": "주차 가능", "value": True},
+                                   {"@type": "LocationFeatureSpecification", "name": "1:1 예약제", "value": True}]
+            g["currenciesAccepted"] = "KRW"
+            g["hasOfferCatalog"] = {
+                "@type": "OfferCatalog", "name": "원앤온리PT 부산교대점 가격",
+                "itemListElement": [ASSESS_OFFER] + [
+                    {"@type": "Offer", "name": f"1:1 재활PT {n}회", "price": t * 10000, "priceCurrency": "KRW",
+                     "url": abs_url("about")} for n, t in PRICES]}
     out = {"@context": "https://schema.org", "@graph": graph}
     if not is_root(cur):
         out["@graph"] = out["@graph"] + [{
@@ -473,6 +515,20 @@ def jsonld(cur):
             "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]],
         })
+    if is_root(cur):
+        out["@graph"].append({
+            "@type": "Service", "@id": f"{DOMAIN}/#assessment",
+            "name": "근신경계 기능·움직임 평가 (MAT 평가)",
+            "serviceType": "움직임 평가",
+            "description": "신동훈 대표가 50분 1:1로 진행하는 MAT(근신경계 불기능 교정 테크닉) 기반 평가. " + ", ".join(CHECKS) + ".",
+            "url": abs_url(cur), "provider": {"@id": f"{DOMAIN}/#center"},
+            "areaServed": {"@type": "City", "name": "부산광역시"},
+            "offers": ASSESS_OFFER})
+        out["@graph"].append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ASSESS_FAQ]})
+    if cur == "faq":
+        out["@graph"].append({"@type": "FAQPage", "@id": f"{abs_url(cur)}#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_ALL]})
     if cur == "consult":
         faq = next(g for g in GRAPH["@graph"] if g["@type"] == "FAQPage")
         faq = json.loads(json.dumps(faq))
