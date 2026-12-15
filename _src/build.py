@@ -60,7 +60,7 @@ PAGES = [
     ("content", "content/", "content.html", "PT 후기·운동정보", "재활PT 회원 후기·운동 정보 | 건강신동 동훈쌤",
      "부산교대 재활PT 동훈쌤의 실제 PT 후기와 회원 사례, 유튜브 건강신동 동훈쌤 영상과 건강·운동 정보 글을 모아 봅니다."),
     ("consult", "consult/", "consult.html", "상담 문의", "재활PT 상담·예약 | 원앤온리PT 부산교대점 동훈쌤",
-     "부산교대 재활PT 상담 문의. 네이버 예약, 전화 0507-1471-0290, 인스타그램 DM으로 문의하세요. 통증·수술 후 재활·대사성 질환 운동에 관해 자주 묻는 질문도 확인할 수 있습니다."),
+     "부산교대 재활PT 상담 문의. 네이버 예약, 전화 0507-1471-0290, 카카오톡 채널, 인스타그램 DM으로 문의하세요. 통증·수술 후 재활·대사성 질환 운동에 관해 자주 묻는 질문도 확인할 수 있습니다."),
     ("faq", "faq/", "faq.html", "자주 묻는 질문", "부산교대역 PT 자주 묻는 질문 · 주차·비용·평가·허리·무릎·수술 후 재활 | 원앤온리PT 부산교대점",
      "부산교대역 1:1 PT 원앤온리PT 부산교대점에 많이 묻는 질문. 위치와 주차, 운영 시간, 예약 방법, PT 비용, 근신경계 기능·움직임 평가, 허리·무릎 통증 운동, 수술 후 재활 운동까지 한곳에 정리했습니다."),
 ]
@@ -162,6 +162,7 @@ def band(cur):
         <div class="band-actions">
           <a class="btn btn-cta" href="{BOOK}" target="_blank" rel="noopener" data-track="lead" data-method="naver_booking" data-location="band">네이버로 예약하기</a>
           <a class="btn btn-line" href="tel:050714710290" data-track="lead" data-method="phone" data-location="band">전화 0507-1471-0290</a>
+          <a class="btn btn-line" href="https://pf.kakao.com/_zvyxmX/chat" target="_blank" rel="noopener" data-track="lead" data-method="kakao" data-location="band">카카오톡 문의</a>
           <a class="btn btn-line" href="{href(cur, "consult")}" data-track="lead_intent" data-location="band">다른 상담 방법 보기</a>
         </div>
       </div>
@@ -354,7 +355,7 @@ def topic_body(cur):
 def related(cur):
     cards = [(href(cur, k), TOPICS[k]["h1"], TOPICS[k]["lead"].split(". ")[0] + ".") for k in TOPICS if k != cur]
     cards.append((href(cur, "content"), "회원 후기·운동 정보", "실제 회원의 재활 과정과 운동 영상, 블로그 글을 모아 봅니다."))
-    cards.append((href(cur, "consult"), "상담·예약", "네이버 예약, 전화, 인스타그램 DM으로 상담할 수 있어요."))
+    cards.append((href(cur, "consult"), "상담·예약", "네이버 예약, 전화, 카카오톡, 인스타그램 DM으로 상담할 수 있어요."))
     return "\n".join(f'        <a class="fcard" href="{h}"><b>{t}</b><span>{d}</span></a>' for h, t, d in cards)
 
 def body(cur):
@@ -447,7 +448,7 @@ def body(cur):
 
     if cur == "consult":
         cons = CONSULT.replace('<section class="block" id="consult">', '<section class="block first">')
-        cons = page_head("상담 문의", "재활PT 상담·예약", "네이버 예약, 전화, 인스타그램 DM으로 편하게 문의하세요. 첫 시간은 상담과 움직임 평가부터 진행합니다.") + "\n\n" + cons
+        cons = page_head("상담 문의", "재활PT 상담·예약", "네이버 예약, 전화, 카카오톡, 인스타그램 DM으로 편하게 문의하세요. 첫 시간은 상담과 움직임 평가부터 진행합니다.") + "\n\n" + cons
         faq = FAQ.replace('<section class="block" id="faq">', '<section class="block" id="faq">')
         extra = (f'\n        <div><dt>{FAQ_PRICE_Q}</dt><dd>{FAQ_PRICE_A}</dd></div>'
                  f'\n        <div><dt>{FAQ_NEW_Q}</dt><dd>{FAQ_NEW_A}</dd></div>'
